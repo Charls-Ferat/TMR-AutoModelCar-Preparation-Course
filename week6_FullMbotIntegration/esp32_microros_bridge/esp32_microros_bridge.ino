@@ -28,15 +28,31 @@
 #include "mbot_packet.h"
 
 // ============================== EDIT THESE ==================================
+
 char WIFI_SSID[] = "YOUR_WIFI_NAME";
 char WIFI_PASS[] = "YOUR_WIFI_PASSWORD";
-IPAddress AGENT_IP(192, 168, 1, 100);      // the PC running the micro-ROS agent
-const uint16_t AGENT_PORT = 8888;
 
-#define MBOT_BAUD    115200                // must match BAUD_RATE in the MBot firmware
-#define MBOT_TX_PIN  17                    // Serial2 TX -> MBot RX
-#define MBOT_RX_PIN  16                    // Serial2 RX, unused (leave unconnected)
+// micro-ROS agent PC IP address (must be a string)
+char AGENT_IP[] = "192.168.1.100";
+
+const uint32_t AGENT_PORT = 8888;
+
+// MBot UART configuration
+#define MBOT_BAUD    115200
+#define MBOT_TX_PIN  17
+#define MBOT_RX_PIN  16
+
+// ESP32 onboard LED
+#ifndef LED_BUILTIN
+#define LED_BUILTIN 2
+#endif
+
 // ============================================================================
+
+
+#ifndef LED_BUILTIN
+#define LED_BUILTIN 2
+#endif
 
 #define PACKET_TOPIC "/mbot/cmd_packet"
 
